@@ -449,6 +449,10 @@ a {
     object-fit: cover
 }
 
+.img-low {
+    object-position: center 75% !important
+}
+
 .image-caption {
     position: absolute;
     right: -35px;
@@ -516,14 +520,14 @@ a {
 .team-photo {
     height: 590px;
     overflow: hidden;
-    background: #131823
+    background: var(--pale)
 }
 
 .team-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 30%
+    object-position: center 75%
 }
 
 .team-copy .display {
@@ -926,11 +930,12 @@ a {
 .gallery-item {
     position: relative;
     overflow: hidden;
-    background: #f4f8f8;
+    background: #162828;
     border: 1px solid var(--line);
     display: flex;
     align-items: end;
-    padding: 22px
+    padding: 22px;
+    color: #fff
 }
 
 .gallery-item:first-child {
@@ -941,85 +946,63 @@ a {
     grid-column: span 2
 }
 
-.gallery-item:before {
+.gallery-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s var(--ease)
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-within img {
+    transform: scale(1.04)
+}
+
+.gallery-item:after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(145deg, #e9f2f2, #f4f8f8 55%, #e5efef)
-}
-
-.gallery-item:nth-child(2):before {
-    background: linear-gradient(135deg, #eaf3f3, #e1ecec)
-}
-
-.gallery-item:nth-child(3):before {
-    background: linear-gradient(135deg, #f2f6f5, #e9f2f2)
-}
-
-.gallery-item:nth-child(4):before {
-    background: linear-gradient(135deg, #e9f2f2, #eaf3f3)
-}
-
-.gallery-item:nth-child(5):before {
-    background: linear-gradient(145deg, #f4f8f8, #e5efef)
-}
-
-.gallery-orbit {
-    position: absolute;
-    border: 1px solid #2b504f40;
-    border-radius: 50%;
-    width: 170px;
-    height: 170px;
-    top: 25%;
-    left: 50%;
-    transform: translate(-50%, -15%);
-    transition: transform .5s var(--ease)
-}
-
-.gallery-orbit:after {
-    content: '';
-    position: absolute;
-    inset: 21px;
-    border: 1px solid #3d706e40;
-    border-radius: 50%
-}
-
-.gallery-item:hover .gallery-orbit,
-.gallery-item:focus-within .gallery-orbit {
-    transform: translate(-50%, -15%) scale(1.08)
+    background: linear-gradient(to top, rgba(22, 40, 40, .86) 0%, rgba(22, 40, 40, .35) 45%, rgba(22, 40, 40, .06) 100%);
+    pointer-events: none
 }
 
 .placeholder-tag {
     position: absolute;
     top: 18px;
     right: 18px;
+    z-index: 2;
     font-size: 9px;
     letter-spacing: .11em;
     text-transform: uppercase;
-    color: #57585a;
-    background: #ffffffba;
+    color: #243232;
+    background: rgba(255, 255, 255, .92);
     padding: 6px 9px
 }
 
 .gallery-item h3,
 .gallery-item p {
     position: relative;
+    z-index: 2;
     margin: 0
 }
 
 .gallery-item h3 {
-    font: 600 16px var(--display)
+    font: 600 16px var(--display);
+    color: #fff
 }
 
 .gallery-item p {
     font-size: 11px;
-    color: var(--muted);
+    color: #dbe8e8;
     margin-top: 4px
 }
 
 .gallery-item button {
     position: absolute;
     inset: 0;
+    z-index: 3;
     border: 0;
     background: transparent;
     cursor: pointer
@@ -1049,21 +1032,28 @@ a {
 
 .lightbox-inner {
     text-align: center;
-    max-width: 560px
+    max-width: 780px
 }
 
-.lightbox-inner .placeholder-large {
-    width: min(70vw, 480px);
-    height: min(55vh, 390px);
-    margin: auto auto 20px;
-    border: 1px solid #ffffff45;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, #ffffff08, #ffffff14)
+.lightbox-inner img {
+    max-width: min(88vw, 760px);
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto 18px;
+    object-fit: contain;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45)
+}
+
+.lightbox-inner h3 {
+    margin: 0 0 6px;
+    font: 600 20px var(--display)
 }
 
 .lightbox-inner p {
-    color: #c6d0d4
+    color: #c6d0d4;
+    margin: 0;
+    font-size: 13px
 }
 
 .lightbox-close {
@@ -1864,14 +1854,14 @@ a {
     width: 220px;
     height: 280px;
     overflow: hidden;
-    background: #131823
+    background: var(--pale)
 }
 
 .doctors-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 27%
+    object-position: center 75%
 }
 
 .doctors-photo-row .display {
